@@ -3,7 +3,7 @@ import httpx
 class Mem0Client:
     def __init__(self, base_url: str):
         self.base_url = base_url.strip("/")
-        self.client = httpx.Client(
+        self.client = httpx.AsyncClient(
             base_url=base_url,
             timeout=30
         )

@@ -9,11 +9,9 @@ duckduckgo-search
 langchain_community
 requests
 python-dotenv
-ai-coustics-livekit-plugin
 httpx
-logging
 fastapi
 uvicorn
-dataclasses
-sqlalchemy 
+sqlalchemy[asyncio]
 aiosqlite
+pydantic-settings

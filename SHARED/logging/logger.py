@@ -38,11 +38,13 @@ def setup_logging(level: str = "INFO"):
     root = logging.getLogger()
     root.setLevel(level.upper())
 
-    if not getattr(root, "_jarvis_configured", False):
-
-        root.addHandler(console)
-        root.addHandler(file)
-
+    if getattr(root, "_jarvis_configured", False):
+        return
+    
+    root.addHandler(console)
+    root.addHandler(file)
+    root._jarvis_configured = True
+    
     for name in (
         "uvicorn",
         "uvicorn.error",
@@ -57,6 +59,7 @@ def setup_logging(level: str = "INFO"):
     logging.getLogger("jarvis").info(
         "Logging system initialized"
     )
+    
 
 class ImmediateStreamHandler(logging.StreamHandler):
     def emit(self, record):

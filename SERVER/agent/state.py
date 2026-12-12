@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field 
 from datetime import datetime, timezone
-from enum import enum 
+from enum import Enum 
 from typing import Literal
 from uuid import uuid4
 
@@ -14,13 +14,14 @@ class AgentStatus(Enum):
 
 @dataclass
 class Message:
-    role: Literal["system", "user", "asistant", "tool"]
+    role: Literal["system", "user", "assistant", "tool"]
     content: str
     timestamp: datetime = field(
         default_factory=lambda: datetime.now(timezone.utc)
     )
 
-class AgentSate:
+@dataclass
+class AgentState:
     user_id: str
     session_id: str = field(
         default_factory= lambda: str(uuid4())
