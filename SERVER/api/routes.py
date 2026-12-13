@@ -25,11 +25,11 @@ async def get_session_route(session_id: str, db: AsyncSession = Depends(get_db_s
     session = await get_session(db, session_id)
 
     if session is None: 
-       raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="Session not found")
     return session
 
-@routes.get("/{session_id}/archive")
-async def get_session_route(session_id: str, db: AsyncSession = Depends(get_db_session)) -> SessionOut:
+@routes.post("/{session_id}/archive")
+async def archive_session_route(session_id: str, db: AsyncSession = Depends(get_db_session)) -> SessionOut:
     try:
         session = await archive_session(db, session_id)
     except LookupError:
