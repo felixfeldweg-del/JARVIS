@@ -19,7 +19,7 @@ async def create_session(db: AsyncSession, user_id: str) -> SessionModel:
 async def append_message(db: AsyncSession, session_id: str, role: str, content: str) -> MessageModel:
     session = await db.get(SessionModel, session_id)
     if session is None:
-        raise LookupError(f"unkown session:{session_id}")
+        raise LookupError(f"unknown session:{session_id}")
     new_message = MessageModel(session_id =session_id, role = role, content = content)
     db.add(new_message)
 
@@ -47,7 +47,7 @@ async def list_sessions_for_user(db: AsyncSession, user_id: str) -> list[Session
 async def archive_session(db: AsyncSession, session_id: str) -> SessionModel:
     session = await db.get(SessionModel, session_id)
     if session is None:
-            raise LookupError(f"unkown session:{session_id}")
+            raise LookupError(f"unknown session:{session_id}")
     if session.status == "archived":
         return session
 

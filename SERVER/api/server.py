@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from SERVER.api.routes import routes as dbRouter
 from SERVER.persistence.database import init_db, close_db
 import SERVER.persistence.models
 from SHARED.config import settings
@@ -40,4 +41,5 @@ def create_app() -> FastAPI:
             "status": "healthy"
         }
 
+    app.include_router(dbRouter)
     return app

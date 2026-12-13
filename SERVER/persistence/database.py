@@ -11,8 +11,8 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy import event
 from SHARED.config import settings
-from SHARED.logging import logger
-
+import logging 
+logger = logging.getLogger(__name__)
 
 DB_DIR = settings.db_dir
 DB_DIR.mkdir(parents=True, exist_ok=True)
@@ -43,7 +43,7 @@ class Base(DeclarativeBase):
 async def init_db():
     async with engine.begin() as connection:
         await connection.run_sync(Base.metadata.create_all)
-    logger.logging.debug("Initialized Database")
+    logger.debug("Initialized Database")
 
 async def close_db():
     await engine.dispose()
