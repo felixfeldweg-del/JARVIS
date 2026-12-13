@@ -38,7 +38,7 @@ class AgentState:
         default_factory=lambda: datetime.now(timezone.utc)
     )
 
-    def add_message(self, role: Literal["system", "user", "asistant", "tool"], content: str):
+    def add_message(self, role: Literal["system", "user", "assistant", "tool"], content: str):
         message = Message(role=role, content=content)
 
         self.messages.append(message)

@@ -1,3 +1,6 @@
+"""
+creation of the Models for Messages and Sessions, connected via foreign keys 
+"""
 from datetime import datetime, timezone
 
 from sqlalchemy import(

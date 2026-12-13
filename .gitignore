@@ -2,6 +2,6 @@
 data/
 logs/
 __pycache__/
-*pyc
+*.pyc
 .venv/
 .vscode/
